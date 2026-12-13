@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.nio.file.Paths;
@@ -270,7 +271,7 @@ class BaseFilter implements DefaultFilterInfo {
                                 } else {
                                     getLogger().warn("Filter glob '{}' did not match any files", filterFile);
                                 }
-                            } catch (java.nio.file.InvalidPathException e) {
+                            } catch (InvalidPathException e) {
                                 // Path contains OS-invalid characters (e.g. * on Windows);
                                 // it cannot be a literal file, so just warn.
                                 getLogger().warn("Filter glob '{}' did not match any files", filterFile);

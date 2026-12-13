@@ -18,6 +18,7 @@
  */
 package org.apache.maven.shared.filtering;
 
+import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 
@@ -101,7 +102,7 @@ public class InterpolatorFilterReaderLineEndingTest extends AbstractInterpolator
                 new StringReader("value=${missing}"), mockInterpolator, "${", "}", true);
         reader.setFailOnMissingFilterValue(true);
 
-        assertThrows(java.io.IOException.class, () -> IOUtils.toString(reader));
+        assertThrows(IOException.class, () -> IOUtils.toString(reader));
     }
 
     @Test

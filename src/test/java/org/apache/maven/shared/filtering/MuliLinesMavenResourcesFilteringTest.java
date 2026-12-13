@@ -21,7 +21,8 @@ package org.apache.maven.shared.filtering;
 import javax.inject.Inject;
 
 import java.io.File;
-import java.io.FileInputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -99,7 +100,7 @@ class MuliLinesMavenResourcesFilteringTest {
 
         Properties result = new Properties();
 
-        try (FileInputStream in = new FileInputStream(new File(outputDirectory, "test.properties"))) {
+        try (InputStream in = Files.newInputStream(outputDirectory.toPath().resolve("test.properties"))) {
             result.load(in);
         }
 

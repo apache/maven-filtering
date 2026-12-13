@@ -21,8 +21,9 @@ package org.apache.maven.shared.filtering;
 import javax.inject.Inject;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -155,7 +156,7 @@ class DefaultMavenResourcesFilteringTest {
 
         Properties result = new Properties();
 
-        try (FileInputStream in = new FileInputStream(new File(outputDirectory, "session-filter-target.txt"))) {
+        try (InputStream in = Files.newInputStream(outputDirectory.toPath().resolve("session-filter-target.txt"))) {
             result.load(in);
         }
 
@@ -241,8 +242,8 @@ class DefaultMavenResourcesFilteringTest {
         assertEquals(7, outputDirectory.listFiles().length);
         Properties result = new Properties();
 
-        try (FileInputStream in =
-                new FileInputStream(new File(outputDirectory, "empty-maven-resources-filtering.txt"))) {
+        try (InputStream in =
+                Files.newInputStream(outputDirectory.toPath().resolve("empty-maven-resources-filtering.txt"))) {
             result.load(in);
         }
 
@@ -250,7 +251,7 @@ class DefaultMavenResourcesFilteringTest {
 
         result = new Properties();
 
-        try (FileInputStream in = new FileInputStream(new File(outputDirectory, "maven-resources-filtering.txt"))) {
+        try (InputStream in = Files.newInputStream(outputDirectory.toPath().resolve("maven-resources-filtering.txt"))) {
             result.load(in);
         }
 
@@ -1179,7 +1180,7 @@ class DefaultMavenResourcesFilteringTest {
         mavenResourcesFiltering.filterResources(execution);
 
         File filteredOut = new File(outputDirectory, "config/filtered.xml");
-        String content = new String(java.nio.file.Files.readAllBytes(filteredOut.toPath()), "UTF-8");
+        String content = new String(Files.readAllBytes(filteredOut.toPath()), StandardCharsets.UTF_8);
         // With overwrite=true the unfiltered second pass still wins — preserve the historical
         // 3.3.1 behaviour for callers that opt in to ChangeDetection.ALWAYS.
         assertTrue(

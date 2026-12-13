@@ -21,7 +21,8 @@ package org.apache.maven.shared.filtering;
 import javax.inject.Inject;
 
 import java.io.File;
-import java.io.FileInputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.Properties;
 
 import org.apache.maven.project.MavenProject;
@@ -61,7 +62,7 @@ class TestReflectionProperties {
 
         Properties reading = new Properties();
 
-        try (FileInputStream readFileInputStream = new FileInputStream(to)) {
+        try (InputStream readFileInputStream = Files.newInputStream(to.toPath())) {
             reading.load(readFileInputStream);
         }
 
@@ -92,7 +93,7 @@ class TestReflectionProperties {
 
         Properties reading = new Properties();
 
-        try (FileInputStream readFileInputStream = new FileInputStream(to)) {
+        try (InputStream readFileInputStream = Files.newInputStream(to.toPath())) {
             reading.load(readFileInputStream);
         }
 

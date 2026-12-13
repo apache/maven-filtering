@@ -19,12 +19,12 @@
 package org.apache.maven.shared.filtering;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
@@ -48,7 +48,8 @@ class PropertyUtilsTest {
         File basicProperties = File.createTempFile("basic", ".properties");
         basicProperties.deleteOnExit();
 
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(basicProperties), StandardCharsets.UTF_8)) {
+        try (Writer writer =
+                new OutputStreamWriter(Files.newOutputStream(basicProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("ghost=${non_existent}\n");
             writer.write("key=${untat_na_damgo}\n");
             writer.write("untat_na_damgo=gani_man\n");
@@ -65,7 +66,8 @@ class PropertyUtilsTest {
         File systemProperties = File.createTempFile("system", ".properties");
         systemProperties.deleteOnExit();
 
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(systemProperties), StandardCharsets.UTF_8)) {
+        try (Writer writer =
+                new OutputStreamWriter(Files.newOutputStream(systemProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("key=${user.dir}");
             writer.flush();
         }
@@ -120,7 +122,8 @@ class PropertyUtilsTest {
         File circularProperties = File.createTempFile("circular", ".properties");
         circularProperties.deleteOnExit();
 
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(circularProperties), StandardCharsets.UTF_8)) {
+        try (Writer writer =
+                new OutputStreamWriter(Files.newOutputStream(circularProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("test=${test2}\n");
             writer.write("test2=${test2}\n");
             writer.flush();
@@ -141,7 +144,8 @@ class PropertyUtilsTest {
         File circularProperties = File.createTempFile("circular", ".properties");
         circularProperties.deleteOnExit();
 
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(circularProperties), StandardCharsets.UTF_8)) {
+        try (Writer writer =
+                new OutputStreamWriter(Files.newOutputStream(circularProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("test=${test2}\n");
             writer.write("test2=${test3}\n");
             writer.write("test3=${test}\n");
@@ -160,7 +164,7 @@ class PropertyUtilsTest {
         nonCircularProperties.deleteOnExit();
 
         try (Writer writer =
-                new OutputStreamWriter(new FileOutputStream(nonCircularProperties), StandardCharsets.UTF_8)) {
+                new OutputStreamWriter(Files.newOutputStream(nonCircularProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("depends=p1 >= ${version}, p2 >= ${version}, p3 >= ${version}\n");
             writer.write("version=1.2.3\n");
             writer.flush();
@@ -177,7 +181,7 @@ class PropertyUtilsTest {
         nonCircularProperties.deleteOnExit();
 
         try (Writer writer =
-                new OutputStreamWriter(new FileOutputStream(nonCircularProperties), StandardCharsets.UTF_8)) {
+                new OutputStreamWriter(Files.newOutputStream(nonCircularProperties.toPath()), StandardCharsets.UTF_8)) {
             writer.write("test=${test2} ${test3} ${test2} ${test3}\n");
             writer.write("test2=${test3} ${test3}\n");
             writer.write("test3=test\n");

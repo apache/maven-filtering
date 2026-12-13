@@ -18,6 +18,7 @@
  */
 package org.apache.maven.shared.filtering;
 
+import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.util.Arrays;
@@ -147,7 +148,7 @@ class MultiDelimiterInterpolatorFilterReaderLineEndingTest extends AbstractInter
         reader.setInterpolateWithPrefixPattern(false);
         reader.setFailOnMissingFilterValue(true);
 
-        assertThrows(java.io.IOException.class, () -> IOUtils.toString(reader));
+        assertThrows(IOException.class, () -> IOUtils.toString(reader));
     }
 
     @Test

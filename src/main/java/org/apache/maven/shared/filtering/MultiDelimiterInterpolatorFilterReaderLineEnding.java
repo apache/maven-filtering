@@ -220,6 +220,10 @@ public class MultiDelimiterInterpolatorFilterReaderLineEnding extends AbstractFi
 
         boolean inEscape = useEscape && ch == getEscapeString().charAt(0);
 
+        if (!inEscape && beginToken == null && endToken == null && !startsDelimiter(ch)) {
+            return ch;
+        }
+
         StringBuilder key = new StringBuilder();
 
         // have we found an escape string?
@@ -396,5 +400,14 @@ public class MultiDelimiterInterpolatorFilterReaderLineEnding extends AbstractFi
             {
         this.recursionInterceptor = givenRecursionInterceptor;
         return this;
+    }
+
+    private boolean startsDelimiter(int ch) {
+        for (DelimiterSpecification spec : delimiters) {
+            if (!spec.getBegin().isEmpty() && spec.getBegin().charAt(0) == ch) {
+                return true;
+            }
+        }
+        return false;
     }
 }

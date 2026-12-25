@@ -196,6 +196,10 @@ public class InterpolatorFilterReaderLineEnding extends AbstractFilterReaderLine
 
         boolean inEscape = useEscape && ch == getEscapeString().charAt(0);
 
+        if (!inEscape && (beginToken.isEmpty() || ch != beginToken.charAt(0))) {
+            return ch;
+        }
+
         StringBuilder key = new StringBuilder();
 
         // have we found an escape string?
